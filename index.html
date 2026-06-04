@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>НЭН — калькулятор рекламных размещений</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FCF6F3; --paper2:#F7ECE6; --card:#FFFFFF; --cream:#FFFBF8;
+  --ink:#2A2930; --ink2:#6E6B77; --ink3:#6F6B79; --line:#EFE5E0;
+  --pink:#FFC1CC; --yellow:#FDC961; --peach:#FEC59B;
+  --coral:#EC5E8D; --coral-d:#D63E73; --coral-t:#FFE4EC;
+  --gold:#FDC961; --gold-t:#FFF0CC;
+  --teal:#0FA98C; --teal-t:#D9F2EC;
+  --blue:#8EC2FA; --lilac:#A9BBFC; --cool:linear-gradient(100deg,#FFAEC5 0%,#E7B5E0 45%,#A9BBFC 100%);
+  --dark:#33343A; --dark2:#3D3E46; --dark-line:rgba(255,255,255,.12);
+  --r:22px; --r-sm:14px;
+  --shadow:0 18px 50px -22px rgba(120,70,80,.30);
+  --shadow-sm:0 8px 24px -14px rgba(120,70,80,.26);
+  --display:'Nunito',system-ui,sans-serif; --ui:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:focus-visible{outline:2.5px solid var(--coral-d);outline-offset:2px}
+body{
+  margin:0;font-family:var(--ui);color:var(--ink);background:var(--paper);
+  font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.04;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.serif-i{font-family:var(--display);font-style:italic;font-weight:500}
+.under{background:linear-gradient(transparent 62%,var(--gold-t) 62%)}
+.mark{background:linear-gradient(95deg,var(--pink),var(--gold));background-repeat:no-repeat;background-size:100% .86em;background-position:0 48%;border-radius:5px;padding:0 .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--ink)}
+.mark.cool{background-image:linear-gradient(95deg,#FFC1CC,var(--lilac))}
+.mark.warm2{background:linear-gradient(95deg,var(--peach),var(--gold))}
+
+/* grain + blobs */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(252,246,243,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo img{height:30px;width:auto;display:block}
+.hd .cta-mini{background:var(--ink);color:var(--cream);border:none;padding:11px 18px;border-radius:999px;font-family:var(--ui);font-weight:600;font-size:14px;cursor:pointer;transition:.2s}
+.hd .cta-mini:hover{transform:translateY(-2px);background:var(--coral-d)}
+
+/* hero */
+.hero{position:relative;padding:74px 0 56px;overflow:hidden;background:
+  radial-gradient(90% 120% at 12% 10%,#FFC8D3 0%,rgba(255,200,211,0) 46%),
+  radial-gradient(80% 120% at 92% 6%,#FFC0D1 0%,rgba(255,192,209,0) 42%),
+  radial-gradient(120% 130% at 50% 86%,#FDC961 0%,#FEC59B 40%,#FFC1CC 82%)}
+.blob{display:none}
+.b1{width:520px;height:520px;background:var(--coral-t);top:-160px;right:-120px}
+.b2{width:420px;height:420px;background:var(--gold-t);top:120px;left:-160px;opacity:.7}
+.b3{width:300px;height:300px;background:var(--teal-t);bottom:-120px;right:18%}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
+  padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink2);box-shadow:var(--shadow-sm)}
+.eyebrow b{color:var(--coral-d)}
+h1.title{font-size:clamp(40px,7vw,82px);margin:22px 0 0;max-width:14ch;text-wrap:balance}
+.lead{font-size:clamp(18px,2.4vw,23px);color:#4D4A55;max-width:54ch;margin:22px 0 0;line-height:1.45}
+.hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--ui);font-weight:700;font-size:17px;border:none;border-radius:999px;padding:17px 30px;cursor:pointer;transition:.22s cubic-bezier(.2,.8,.2,1)}
+.btn-primary{background:var(--pink);color:var(--ink);box-shadow:0 14px 30px -16px rgba(214,62,115,.5)}
+.btn-primary:hover{transform:translateY(-3px);filter:saturate(1.08) brightness(1.02);box-shadow:0 22px 44px -16px rgba(214,62,115,.55)}
+.btn-dark{background:var(--ink);color:var(--cream)}
+.btn-dark:hover{transform:translateY(-3px);background:var(--coral-d);color:#fff;box-shadow:0 18px 38px -18px rgba(214,62,115,.5)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--cream)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* calculator */
+.calc{padding:30px 0 40px}
+.panel{background:var(--cream);border:1px solid var(--line);border-radius:34px;box-shadow:var(--shadow);overflow:hidden}
+.steps-head{display:flex;gap:6px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:linear-gradient(180deg,#fff,transparent)}
+.crumb{display:flex;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink3);cursor:default;transition:.25s}
+.crumb .ix{width:22px;height:22px;border-radius:50%;background:var(--paper2);color:var(--ink2);display:grid;place-items:center;font-size:12px;font-weight:700}
+.crumb.active{color:var(--ink);background:var(--coral-t)}
+.crumb.active .ix{background:var(--coral);color:#fff}
+.crumb.done{color:var(--teal-d)}
+.crumb.done .ix{background:var(--teal);color:#fff}
+.stage{padding:34px 30px 8px;min-height:300px}
+.q-kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral-d)}
+.q-title{font-size:clamp(26px,3.4vw,38px);margin:8px 0 4px}
+.q-sub{color:var(--ink2);margin:0 0 24px}
+.step{display:none;animation:slidein .5s cubic-bezier(.2,.8,.2,1)}
+.step.show{display:block}
+@keyframes slidein{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+
+.grid{display:grid;gap:14px}
+.g-niche{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.g-goal{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.opt{position:relative;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-sm);
+  padding:18px;cursor:pointer;transition:.2s cubic-bezier(.2,.8,.2,1);font-family:var(--ui)}
+.opt:hover{transform:translateY(-3px);border-color:var(--coral);box-shadow:var(--shadow-sm)}
+.opt.sel{border-color:var(--coral);background:var(--coral-t);box-shadow:0 0 0 3px var(--coral-t)}
+.opt .emo{font-size:26px}
+.opt .nm{font-weight:700;margin-top:8px;font-size:17px}
+.opt .meta{color:var(--ink2);font-size:13px;margin-top:4px}
+.opt.sel .meta{color:var(--coral-d)}
+.opt .ck{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;background:var(--coral);color:#fff;display:none;place-items:center;font-size:13px}
+.opt.sel .ck{display:grid}
+.goal .emo{font-size:30px}
+.emo img{display:block;width:92px;height:92px;object-fit:contain}
+.goal .emo img{width:102px;height:102px}
+.goal .desc{color:var(--ink2);font-size:14px;margin-top:6px;line-height:1.4}
+
+/* budget */
+.budget-wrap{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:28px}
+.budget-val{font-family:var(--display);font-weight:800;font-size:clamp(36px,6vw,60px);color:var(--ink);line-height:1}
+.budget-val .cur{color:var(--coral-d);font-size:.6em}
+.tier-name{margin-top:6px;font-weight:600;color:var(--ink2)}
+input[type=range]{-webkit-appearance:none;width:100%;height:8px;border-radius:999px;margin-top:26px;
+  background:linear-gradient(90deg,var(--coral) var(--p,30%),var(--paper2) var(--p,30%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--coral);box-shadow:var(--shadow-sm);cursor:grab}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--coral);cursor:grab}
+.tiers{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tier{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;transition:.2s}
+.tier:hover{border-color:var(--coral)}
+.tier.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.tier-desc{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:18px 20px}
+.tier-desc.flash{animation:slidein .35s ease}
+.tier-desc .td-nm{font-family:var(--display);font-weight:800;font-size:21px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tier-desc .td-nm span{color:var(--coral-d);font-family:var(--ui);font-weight:700;font-size:14px}
+.tier-desc .td-desc{color:var(--ink2);margin:9px 0 12px;line-height:1.5}
+.tier-desc .td-row{font-size:14px;padding:7px 0;border-top:1px dashed var(--line);color:var(--ink2)}
+.tier-desc .td-row b{color:var(--ink);font-weight:700}
+
+/* nav */
+.nav{display:flex;justify-content:space-between;gap:12px;padding:18px 30px 30px}
+.nav .btn{padding:14px 26px;font-size:16px}
+.link-btn{background:none;border:none;color:var(--ink2);font-family:var(--ui);font-weight:600;cursor:pointer;font-size:15px;padding:14px 6px}
+.link-btn:hover{color:var(--coral-d)}
+
+/* results */
+.result{padding:14px 0 70px;display:none}
+.result.show{display:block}
+.res-head{text-align:center;max-width:680px;margin:0 auto 30px}
+.res-head h2{font-size:clamp(30px,4.6vw,50px)}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.pill b{color:var(--coral-d)}
+
+.offer{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:8px}
+@media(max-width:860px){.offer{grid-template-columns:1fr}.stage{padding:26px 18px 8px}.nav{padding:16px 18px 26px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+.offer-main{padding:28px;position:relative;overflow:hidden}
+.offer-main .ribbon{position:absolute;top:20px;right:-42px;transform:rotate(38deg);background:var(--gold);color:var(--ink);font-weight:800;font-size:12px;padding:6px 50px}
+.pkg-name{font-size:30px;margin-top:4px}
+.pkg-desc{color:var(--ink2);font-size:15px;line-height:1.5;margin:10px 0 0;max-width:48ch}
+.price{font-family:var(--display);font-weight:800;font-size:42px;margin:14px 0 2px}
+.price .from{font-size:15px;color:var(--ink2);font-family:var(--ui);font-weight:600}
+.incl{list-style:none;padding:0;margin:18px 0 0}
+.incl li{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.incl li::before{content:"✓";color:var(--teal);font-weight:800}
+.variants{margin-top:18px;font-size:14px;color:var(--ink2)}
+
+.metrics{padding:26px}
+.metrics h3{font-size:19px;font-family:var(--ui);font-weight:800}
+.met{display:flex;align-items:baseline;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.met:last-child{border:0}
+.met .k{color:var(--ink2);font-size:14px}
+.met .v{font-family:var(--display);font-weight:800;font-size:26px}
+.met .v small{font-size:14px;color:var(--ink3);font-family:var(--ui);font-weight:600}
+.disc{font-size:12px;color:var(--ink3);margin-top:10px;line-height:1.4}
+
+.expert-note{margin-top:20px;background:var(--teal-t);border:1px solid #bfe9df;border-radius:var(--r);padding:20px 22px}
+.expert-note b{color:var(--teal-d)}
+
+/* trust marquee */
+.trust{padding:26px 0 6px;position:relative;z-index:1}
+.trust-h{text-align:center;color:var(--ink2);font-weight:600;font-size:15px;margin-bottom:18px}
+.trust-h b{color:var(--coral-d)}
+.marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.track{display:flex;gap:13px;width:max-content;animation:scroll 46s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.brand{background:var(--card);border:1px solid var(--line);border-radius:999px;height:48px;min-width:96px;padding:10px 18px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;color:var(--ink);box-shadow:var(--shadow-sm)}
+.brand img{display:block;width:auto;height:auto;max-width:136px;max-height:30px;object-fit:contain;filter:grayscale(1);opacity:.66;transition:filter .25s,opacity .25s}
+.brand:hover img{filter:none;opacity:1}
+.brand--wide img{max-width:162px}
+.brand--mark{min-width:70px;padding:9px 16px}
+.brand--mark img{max-width:42px;max-height:34px}
+.brand--tall img{max-height:36px}
+.brand-fallback{display:none;font-weight:700;font-size:15px}
+.brand--missing img{display:none}
+.brand--missing .brand-fallback{display:inline}
+/* eco — dark section with gradient plates (mediakit) */
+.eco{background:var(--dark);color:#fff;padding:58px 0;position:relative;z-index:1}
+.eco .q-kicker{color:var(--peach)}
+.eco h2{font-size:clamp(28px,4.6vw,48px);color:#fff;max-width:16ch;margin-top:6px}
+.eco-sub{color:rgba(255,255,255,.68);font-size:16px;margin:14px 0 0;max-width:54ch;line-height:1.5}
+.eco-total{font-family:var(--display);font-weight:900;font-size:clamp(30px,5vw,50px);margin:28px 0 2px;color:#fff;line-height:1}
+.eco-total b{color:var(--gold)}
+.eco-total span{font-weight:700;font-size:.42em;color:rgba(255,255,255,.66);font-family:var(--ui)}
+.eco-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+@media(max-width:900px){.eco-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.eco-grid{grid-template-columns:1fr}}
+.eco-card{background:var(--dark2);border:1px solid var(--dark-line);border-radius:var(--r);padding:14px 14px 20px}
+.eco-plate{border-radius:var(--r-sm);padding:16px 14px;font-family:var(--display);font-weight:800;font-size:18px;color:var(--ink);text-align:center;line-height:1.15;box-shadow:0 12px 26px -14px rgba(0,0,0,.55)}
+.eco-card .vals{padding:16px 4px 0;text-align:center}
+.eco-card .vn{font-family:var(--display);font-weight:900;font-size:27px;color:var(--gold);line-height:1}
+.eco-card .vl{color:rgba(255,255,255,.6);font-size:13px;margin-top:6px;line-height:1.35}
+.eco-note{color:rgba(255,255,255,.4);font-size:12px;margin-top:26px}
+.eco-wide{margin-top:30px;background:var(--dark2);border:1px solid var(--dark-line);border-radius:var(--r);padding:18px 20px 22px}
+.eco-wide .eco-plate{max-width:none}
+.eco-wide-body{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.eco-wide .vals{text-align:left;padding:0;min-width:170px}
+.eco-wide .vn{font-size:34px}
+.soc-wrap{flex:1;min-width:240px}
+.soc-h{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:11px}
+.soc-tags{display:flex;flex-wrap:wrap;gap:9px}
+.soc-tag{display:inline-flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid var(--dark-line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85);animation:tagpop .5s cubic-bezier(.22,1,.36,1) both}
+.soc-tag b{color:var(--gold);font-weight:800;margin-right:5px}
+.soc-tag:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+@keyframes tagpop{from{opacity:0;transform:scale(.6) translateY(12px)}to{opacity:1;transform:none}}
+.eco-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+@media(max-width:780px){.eco-row3{grid-template-columns:1fr}}
+/* proof block */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+@media(max-width:780px){.proof{grid-template-columns:repeat(2,1fr)}}
+.pf{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;text-align:center;box-shadow:var(--shadow-sm)}
+.pf .pn{font-family:var(--display);font-weight:800;font-size:31px;color:var(--coral-d);line-height:1}
+.pf .pl{color:var(--ink2);font-size:13px;margin-top:8px;line-height:1.35}
+/* why section */
+.why{padding:54px 0;position:relative;z-index:1}
+.why-head{text-align:center;max-width:640px;margin:0 auto 32px}
+.why-head h2{font-size:clamp(28px,4vw,46px);margin-top:8px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why-card:nth-child(1){grid-column:span 2;background:linear-gradient(135deg,var(--coral-t),var(--gold-t));border-color:transparent}
+.why-card:nth-child(4){grid-column:span 2}
+@media(max-width:760px){.why-grid{grid-template-columns:1fr}.why-card:nth-child(1),.why-card:nth-child(4){grid-column:auto}}
+.why-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow-sm)}
+.why-card .ic{font-size:32px}
+.why-card:first-child .ic{font-size:40px}
+.why-card .ic img{display:block;width:116px;height:116px;object-fit:contain}
+.why-card:first-child .ic img{width:140px;height:140px}
+.why-card h3{font-family:var(--ui);font-weight:800;font-size:18px;margin:12px 0 6px;line-height:1.2}
+.why-card:first-child h3{font-size:22px}
+.why-card p{color:var(--ink2);font-size:14px;margin:0;line-height:1.5}
+.why-card:first-child p{font-size:15px;color:#4D4A55}
+/* geography infographic */
+.geo{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;box-shadow:var(--shadow-sm)}
+.geo-top{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:flex-start;margin-bottom:20px}
+.geo-h{font-size:24px;margin:6px 0 6px}
+.geo-top p{color:var(--ink2);font-size:14px;margin:0;max-width:46ch}
+.geo-split{display:flex;gap:10px;flex-wrap:wrap}
+.gs{background:var(--paper2);border-radius:14px;padding:11px 18px;text-align:center;min-width:82px}
+.gs b{display:block;font-size:27px;font-weight:800;color:var(--coral-d);line-height:1}
+.gs span{font-size:12px;color:var(--ink2)}
+.geo-bars{display:flex;flex-wrap:wrap;gap:14px 30px}
+.gbar{position:relative;padding-top:2px;flex:1 1 calc(50% - 30px);min-width:190px}
+@media(max-width:680px){.gbar{flex-basis:100%}}
+.gbar .lbl{font-size:14px;font-weight:600;color:var(--ink)}
+.gbar .pct{font-size:13px;font-weight:800;color:var(--coral-d);position:absolute;right:0;top:0}
+.gbar .bar{display:block;width:100%;height:9px;margin-top:9px}
+.gbar .bar .bg{fill:var(--paper2)}
+.gbar .bar .fg{fill:url(#geoGrad)}
+.geo-note{font-size:12px;color:var(--ink3);margin-top:16px}
+/* engagement (ER) */
+.engage{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;box-shadow:var(--shadow-sm)}
+.engage h3{font-size:clamp(21px,3vw,28px);margin:6px 0 8px}
+.engage .eng-lead{color:var(--ink2);font-size:14px;margin:0;max-width:64ch;line-height:1.5}
+.eng-bars{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.ebar{display:grid;grid-template-columns:132px 1fr 50px;align-items:center;gap:14px}
+@media(max-width:560px){.ebar{grid-template-columns:92px 1fr 44px;gap:10px}}
+.ebar .en{font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ebar .etrack{height:13px;border-radius:999px;background:var(--paper2);overflow:hidden}
+.ebar .efill{display:block;height:100%;border-radius:999px;background:var(--ink3);min-width:3px}
+.ebar .ev{font-size:14px;font-weight:800;color:var(--ink2);text-align:right}
+.ebar.nen .en{color:var(--coral-d);font-weight:800}
+.ebar.nen .etrack{background:var(--coral-t)}
+.ebar.nen .efill{background:linear-gradient(90deg,var(--coral),var(--gold))}
+.ebar.nen .ev{color:var(--coral-d)}
+.eng-mult{display:inline-block;margin-top:16px;background:var(--coral-t);color:var(--coral-d);font-weight:800;font-size:14px;padding:8px 15px;border-radius:999px}
+.eng-note{font-size:12px;color:var(--ink3);margin-top:14px}
+/* audience portrait */
+.audience{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;box-shadow:var(--shadow-sm)}
+.aud-top{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:flex-start;margin-bottom:20px}
+.aud-h{font-size:24px;margin:6px 0 6px}
+.aud-top p{color:var(--ink2);font-size:14px;margin:0;max-width:50ch;line-height:1.5}
+.aud-gender{display:flex;gap:10px}
+.aud-gender .ag{background:var(--paper2);border-radius:14px;padding:11px 20px;text-align:center;min-width:84px}
+.aud-gender .ag b{display:block;font-size:27px;font-weight:800;color:var(--coral-d);line-height:1}
+.aud-gender .ag span{font-size:12px;color:var(--ink2)}
+.aud-bars{display:flex;flex-wrap:wrap;gap:14px 30px}
+.abar{flex:1 1 calc(50% - 30px);min-width:190px}
+@media(max-width:680px){.abar{flex-basis:100%}}
+.abar .albl{font-size:14px;font-weight:600;color:var(--ink)}
+.abar .apct{font-size:13px;font-weight:800;color:var(--coral-d);float:right}
+.abar .atrack{display:block;height:9px;margin-top:9px;border-radius:999px;background:var(--paper2);overflow:hidden}
+.abar .afill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--gold))}
+.aud-note{font-size:12px;color:var(--ink3);margin-top:16px}
+.pkg-note{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);color:var(--ink2);font-size:14px}
+.note-ic{width:34px;height:34px;object-fit:contain;vertical-align:middle;margin-right:7px}
+.pkg-ex{display:block;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);cursor:zoom-in}
+.pkg-ex img{width:100%;max-width:360px;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow-sm);display:block;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.pkg-ex:hover img{transform:translateY(-2px)}
+.pkg-ex-cap{display:inline-block;margin-top:9px;font-size:13px;font-weight:700;color:var(--coral-d)}
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(24,20,28,.86);backdrop-filter:blur(4px);display:none;cursor:zoom-out}
+.lightbox.open{display:block;overflow-y:auto;overscroll-behavior:contain}
+.lightbox-inner{max-width:min(760px,94vw);margin:40px auto;border-radius:14px;overflow:hidden;box-shadow:0 30px 90px -20px rgba(0,0,0,.6);cursor:default}
+.lightbox-inner img{width:100%;display:block;height:auto}
+.lightbox-x{position:fixed;top:16px;right:18px;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;z-index:1}
+.lightbox-x:hover{background:rgba(255,255,255,.3)}
+
+/* cases */
+.cases{margin-top:46px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-h h3{font-size:clamp(24px,3.4vw,34px)}
+.sec-h p{color:var(--ink2);margin:6px 0 0}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.kase{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;
+  opacity:0;transform:translateY(24px) scale(.97);transition:.6s cubic-bezier(.2,.8,.2,1)}
+.kase.fly{opacity:1;transform:none}
+.kase .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kase .badge{background:var(--ink);color:var(--cream);font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px}
+.kase .kpi{background:var(--teal-t);color:var(--teal-d);font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px}
+.kase h4{font-family:var(--display);font-size:21px;margin:14px 0 2px;line-height:1.15}
+.kase .pub{font-size:13px;color:var(--coral-d);font-weight:700}
+.kase .mrow{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}
+.kase .m .mn{font-family:var(--display);font-weight:800;font-size:22px}
+.kase .m .ml{font-size:12px;color:var(--ink2)}
+.kase .lk{margin-top:16px;font-weight:700;font-size:14px;color:var(--coral-d);display:inline-flex;gap:6px;align-items:center}
+.kase .nda{font-size:11px;color:var(--ink3);margin-top:12px}
+
+/* form */
+.lead-form{margin-top:48px;background:var(--ink);color:var(--cream);border-radius:34px;padding:44px;position:relative;overflow:hidden}
+.lead-form .bb{position:absolute;width:360px;height:360px;border-radius:50%;background:var(--coral);filter:blur(80px);opacity:.4;top:-120px;right:-80px}
+.lead-form .inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+@media(max-width:780px){.lead-form{padding:30px}.lead-form .inner{grid-template-columns:1fr}}
+.lead-form h3{color:#fff;font-size:clamp(26px,3.6vw,38px)}
+.lead-form p{color:#E9DCCB;margin-top:12px}
+.ff{display:grid;gap:12px}
+.ff input{font-family:var(--ui);font-size:16px;padding:15px 18px;border-radius:14px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff}
+.ff input::placeholder{color:#bDB1A2}
+.ff input:focus{outline:none;border-color:var(--coral)}
+.ff .btn-primary{margin-top:4px}
+.ff-err{display:none;color:#FFD7DA;font-size:14px;font-weight:600;line-height:1.4;background:rgba(236,94,141,.16);border:1px solid rgba(255,150,170,.35);border-radius:12px;padding:11px 15px}
+.ff-err:not(:empty){display:block}
+.ff input[aria-invalid="true"]{border-color:var(--coral)}
+.ok{display:none;background:var(--blue);color:var(--ink);padding:16px;border-radius:14px;font-weight:600;text-align:center}
+.contact{padding:10px 0 70px;position:relative;z-index:1}
+.contact .lead-form{margin-top:0}
+.cta-final .inner{display:block;text-align:center;max-width:640px;margin:0 auto}
+.cta-final p{margin:12px auto 24px;max-width:540px}
+.cta-final .btn-primary{margin-top:2px}
+
+footer{background:var(--paper2);border-top:1px solid var(--line);padding:40px 0;font-size:13px;color:var(--ink2)}
+.legal{display:flex;gap:26px;flex-wrap:wrap;margin-top:14px}
+.legal div{max-width:340px}
+/* larger touch targets on touch devices */
+@media (pointer:coarse){
+  .tier{min-height:44px;display:inline-flex;align-items:center}
+  .crumb{min-height:44px}
+  .cta-mini{min-height:44px}
+  .link-btn{min-height:44px;display:inline-flex;align-items:center}
+}
+/* respect reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .track{animation:none !important}
+  .rv{opacity:1 !important;transform:none !important}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap hd">
+  <div class="logo"><img src="nen_logo_new.svg" alt="НЭН"></div>
+  <button class="cta-mini" onclick="document.getElementById('calc').scrollIntoView()">Подобрать предложение</button>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+ <div class="wrap">
+  <h1 class="title rv">Реклама у родителей, которую читают <span class="mark">как редакцию</span></h1>
+  <p class="lead rv">Выберите нишу, цель и бюджет, и мы соберём персональное предложение с ожидаемыми метриками и реальными кейсами из вашей сферы.</p>
+  <div class="hero-cta rv">
+   <button class="btn btn-dark" onclick="document.getElementById('calc').scrollIntoView()">Собрать предложение за минуту →</button>
+   <button class="btn btn-ghost" onclick="document.getElementById('eco').scrollIntoView()">Сначала узнать метрики</button>
+  </div>
+ </div>
+</section>
+
+<section class="trust">
+ <div class="wrap"><div class="trust-h">Нам доверяют <b>154 бренда</b> · <b>39</b> возвращаются снова · <b>568+</b> проектов с 2020 года</div></div>
+ <div class="marquee"><div class="track" id="brandTrack"></div></div>
+</section>
+
+<section class="calc" id="calc">
+ <div class="wrap">
+  <div class="panel rv">
+   <div class="steps-head">
+    <div class="crumb active" data-c="0" role="button" tabindex="0"><span class="ix">1</span> Ниша</div>
+    <div class="crumb" data-c="1" role="button" tabindex="0"><span class="ix">2</span> Цель</div>
+    <div class="crumb" data-c="2" role="button" tabindex="0"><span class="ix">3</span> Бюджет</div>
+    <div class="crumb" data-c="3" role="button" tabindex="0"><span class="ix">4</span> Детали</div>
+   </div>
+
+   <div class="stage">
+    <!-- step 1 niche -->
+    <div class="step show" data-s="0">
+     <div class="q-kicker">Шаг 1 из 4</div>
+     <h2 class="q-title">Какая у вас ниша?</h2>
+     <p class="q-sub">Нужно, чтобы подобрать кейсы и примеры именно из вашей сферы.</p>
+     <div class="grid g-niche" id="niches"></div>
+    </div>
+    <!-- step 2 goal -->
+    <div class="step" data-s="1">
+     <div class="q-kicker">Шаг 2 из 4</div>
+     <h2 class="q-title">Что хотите получить?</h2>
+     <p class="q-sub">Цель определяет, какие форматы мы порекомендуем.</p>
+     <div class="grid g-goal" id="goals"></div>
+    </div>
+    <!-- step 3 budget -->
+    <div class="step" data-s="2">
+     <div class="q-kicker">Шаг 3 из 4</div>
+     <h2 class="q-title">Какой бюджет на размещение?</h2>
+     <p class="q-sub">Спрашиваем сразу, чтобы предложить реальные, а не «воздушные» варианты.</p>
+     <div class="budget-wrap">
+      <div class="budget-val"><span id="bval">300</span> <span class="cur">тыс ₽</span></div>
+      <div class="tier-name" id="tname">—</div>
+      <input type="range" id="brange" min="50" max="3500" step="5" value="300">
+      <div class="tiers" id="tiers"></div>
+      <div class="tier-desc" id="tierDesc"></div>
+     </div>
+    </div>
+    <!-- step 4 details -->
+    <div class="step" data-s="3">
+     <div class="q-kicker">Шаг 4 из 4 · необязательно</div>
+     <h2 class="q-title">Уточним детали?</h2>
+     <p class="q-sub">Можно пропустить: влияет только на акценты в предложении.</p>
+     <div class="grid g-goal" id="extras"></div>
+    </div>
+   </div>
+
+   <div class="nav">
+    <button class="link-btn" id="back" style="visibility:hidden">← Назад</button>
+    <button class="btn btn-primary" id="next">Далее →</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="result" id="result">
+ <div class="wrap">
+  <div class="res-head">
+   <div class="q-kicker">Ваше предложение</div>
+   <h2 id="res-title">Готово!</h2>
+   <div class="pills" id="pills"></div>
+  </div>
+
+  <div class="offer">
+   <div class="card offer-main">
+    <div class="ribbon" id="ribbon" style="display:none">рекомендуем</div>
+    <div class="q-kicker" id="pkg-tier"></div>
+    <h3 class="pkg-name" id="pkg-name"></h3>
+    <p class="pkg-desc" id="pkg-desc"></p>
+    <div class="price"><span id="pkg-price"></span> <span class="from">за размещение</span></div>
+    <ul class="incl" id="pkg-incl"></ul>
+    <div class="variants" id="pkg-variants"></div>
+    <div class="pkg-note"><img class="note-ic" src="icons/spot-offer-pkg-note.webp" alt="" loading="lazy">Идею, презентацию и весь продакшн берём на себя, вы получаете готовый результат.</div>
+    <div class="pkg-ex" id="pkgEx" style="display:none" onclick="openLightbox()" role="button" tabindex="0" aria-label="Посмотреть пример формата крупнее">
+     <img id="pkgExImg" src="" alt="" loading="lazy">
+     <span class="pkg-ex-cap">так выглядит формат вживую · нажмите, чтобы увеличить</span>
+    </div>
+   </div>
+   <div class="card metrics">
+    <h3>Что вы получите <span style="color:var(--ink3);font-weight:600">(прогноз)</span></h3>
+    <div id="met-list"></div>
+    <div class="disc">Прогноз на основе медианных показателей форматов и фактических KPI по похожим проектам. Не публичная оферта; точные условия уточняем после брифа с менеджером.</div>
+   </div>
+  </div>
+
+  <div class="proof">
+   <div class="pf"><div class="pn">5+ млн</div><div class="pl">прочтений уже доставлено клиентам</div></div>
+   <div class="pf"><div class="pn">от 0,5 ₽</div><div class="pl">цена перехода, в среднем ~2,7 ₽</div></div>
+   <div class="pf"><div class="pn">3–3,5 мин</div><div class="pl">в среднем на странице спецпроекта</div></div>
+   <div class="pf"><div class="pn">110–125%</div><div class="pl">среднее выполнение KPI по проектам</div></div>
+  </div>
+
+  <div class="expert-note" id="expert-note" style="display:none">
+   <img class="note-ic" src="icons/spot-result-tip.webp" alt="" loading="lazy"> <b>Для вашей задачи отлично подойдёт формат «Вопрос эксперту».</b> Собираем реальные вопросы родителей в соцсетях → ваш эксперт отвечает → выпускаем карточки в соцсетях и нативную статью на сайте. Тёплый, доверительный контакт с аудиторией — особенно для клиник и услуг.
+  </div>
+
+  <div class="cases" id="cases-anchor">
+   <div class="sec-h">
+    <div><h3>Кейсы вашей ниши</h3><p id="cases-sub">Реальные проекты с метриками</p></div>
+    <div class="pill">точные бюджеты под NDA</div>
+   </div>
+   <div class="case-grid" id="cases"></div>
+  </div>
+
+  <div class="lead-form">
+   <div class="bb"></div>
+   <div class="inner">
+    <div>
+     <h3>Запустим ваш проект?</h3>
+     <p id="form-summary">Оставьте контакт, и мы пришлём детальный медиаплан с точными цифрами и вариантами под вашу задачу.</p>
+    </div>
+    <form class="ff" id="lead" onsubmit="return submitLead(event)" novalidate>
+     <input name="name" placeholder="Как вас зовут" aria-label="Ваше имя" required>
+     <input name="company" placeholder="Компания / бренд" aria-label="Компания или бренд">
+     <input name="contact" placeholder="Telegram, e-mail или телефон" aria-label="Контакт: Telegram, e-mail или телефон" required>
+     <div class="ff-err" id="ffErr" role="alert"></div>
+     <button class="btn btn-primary" type="submit">Получить медиаплан →</button>
+     <div class="ok" id="ok">Спасибо! Заявка ушла, менеджер скоро свяжется с вами. ✦</div>
+    </form>
+   </div>
+  </div>
+
+  <div style="text-align:center;margin-top:34px">
+   <button class="link-btn" onclick="resetCalc()">↺ Собрать заново</button>
+  </div>
+ </div>
+</section>
+
+<section class="eco" id="eco">
+ <div class="wrap">
+  <h2 class="rv">Вы дотянетесь до родителей <span class="mark cool">везде</span></h2>
+  <p class="eco-sub rv">Сайт остаётся ядром, но у каждой площадки свой контент и своя аудитория. Один проект работает сразу на всех.</p>
+  <div class="eco-total rv"><b>12 млн</b> <span>контактов в месяц · совокупный охват</span></div>
+  <div class="eco-card eco-wide rv">
+   <div class="eco-plate" style="background:linear-gradient(120deg,#FFB58E,#FBC95F)">соцсети и платформы</div>
+   <div class="eco-wide-body">
+    <div class="vals"><div class="vn">1,15 млн</div><div class="vl">подписчиков · 11 млн охват/мес</div></div>
+    <div class="soc-wrap">
+     <div class="soc-h">охват одной публикации по площадкам:</div>
+     <div class="soc-tags" id="socTags"></div>
+    </div>
+   </div>
+  </div>
+  <div class="eco-row3">
+   <div class="eco-card rv">
+    <div class="eco-plate" style="background:linear-gradient(120deg,#FF9DB7,#FFC09A)">сайт</div>
+    <div class="vals"><div class="vn">2 млн</div><div class="vl">уникальных читателей в месяц</div></div>
+   </div>
+   <div class="eco-card rv">
+    <div class="eco-plate" style="background:linear-gradient(120deg,#FF9DB7,#FBC95F)">рассылка</div>
+    <div class="vals"><div class="vn">26 тыс</div><div class="vl">лояльных читателей</div></div>
+   </div>
+   <div class="eco-card rv">
+    <div class="eco-plate" style="background:linear-gradient(120deg,#FFB1CB,#A9BBFC)">подкасты и видео</div>
+    <div class="vals"><div class="vn">119 тыс</div><div class="vl">подписчиков · топ Apple Podcasts</div></div>
+   </div>
+  </div>
+  </div>
+</section>
+
+<section class="why">
+ <div class="wrap">
+  <div class="why-head"><h2>Почему это выгодно</h2></div>
+  <div class="why-grid">
+   <div class="why-card rv"><div class="ic"><img src="icons/why-audience.webp" alt="" loading="lazy" decoding="async"></div><h3>Горячая аудитория, которая доверяет</h3><p>2 млн родителей в месяц, в основном с детьми 0–4. Нативный формат читается как редакционный материал, а не как баннер.</p></div>
+   <div class="why-card rv"><div class="ic"><img src="icons/why-contact.webp" alt="" loading="lazy" decoding="async"></div><h3>Дешёвый и глубокий контакт</h3><p>Переход стоит от 0,5 ₽ (в среднем ~2,7 ₽), а на странице спецпроекта читатель проводит 3–3,5 минуты.</p></div>
+   <div class="why-card rv"><div class="ic"><img src="icons/why-result.webp" alt="" loading="lazy" decoding="async"></div><h3>Надёжный результат</h3><p>KPI выполняется на 110–125%. За плечами 568+ проектов с 2020 года, 39 брендов возвращаются снова.</p></div>
+   <div class="why-card rv"><div class="ic"><img src="icons/why-production.webp" alt="" loading="lazy" decoding="async"></div><h3>Продакшн под ключ</h3><p>Креативный отдел ведёт проект целиком: идея → презентация → продюсирование → съёмки → копирайтинг.</p></div>
+  </div>
+  <div class="engage rv">
+   <h3>Нас не пролистывают — с нами <span class="mark cool">разговаривают</span></h3>
+   <p class="eng-lead">Engagement Rate НЭН в 18–35 раз выше, чем у крупных универсальных медиа. Аудитория реагирует, комментирует и пересылает посты друзьям. Поэтому нативная реклама читается как рекомендация, а не как баннер.</p>
+   <div class="eng-bars" id="engBars"></div>
+   <span class="eng-mult">в 18–35 раз вовлечённее больших медиа</span>
+   <div class="eng-note">ER: доля реакций, комментариев и репостов от охвата.</div>
+  </div>
+  <div class="audience rv">
+   <div class="aud-top">
+    <div>
+     <h3 class="aud-h">Кто вас прочитает</h3>
+     <p>Ядро аудитории: мамы 25–44 лет, родители детей 0–6. Аудитория постоянно обновляется, в России ежегодно появляется ~1,5 млн новых матерей.</p>
+    </div>
+    <div class="aud-gender">
+     <div class="ag"><b>83%</b><span>мамы</span></div>
+     <div class="ag"><b>17%</b><span>папы</span></div>
+    </div>
+   </div>
+   <div class="aud-bars" id="audBars"></div>
+   <div class="aud-note">пол и возраст аудитории</div>
+  </div>
+  <div class="geo">
+   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="geoGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FFC1CC"/><stop offset="1" stop-color="#FDC961"/></linearGradient></defs></svg>
+   <div class="geo-top">
+    <div>
+     <h3 class="geo-h">Ядро в России, всего 179 стран</h3>
+    </div>
+    <div class="geo-split">
+     <div class="gs"><b>70%</b><span>Россия</span></div>
+     <div class="gs"><b>13%</b><span>СНГ</span></div>
+     <div class="gs"><b>17%</b><span>мир</span></div>
+    </div>
+   </div>
+   <div class="geo-bars" id="geoBars"></div>
+   <div class="geo-note">доля среди читателей из России · топ-регионы</div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div class="lead-form cta-final">
+   <div class="bb"></div>
+   <div class="inner">
+    <h3>Готовы собрать предложение?</h3>
+    <p>Выберите нишу, цель и бюджет, и за минуту получите пакет с ожидаемыми метриками и реальными кейсами под вашу задачу.</p>
+    <button class="btn btn-primary" type="button" onclick="document.getElementById('calc').scrollIntoView({behavior:'smooth'})">Собрать предложение →</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="logo"><img src="nen_logo_new.svg" alt="НЭН" style="height:24px"></div>
+  <div class="legal">
+   <div>Вся реклама маркируется (erid) и учитывается в ОРД. Аккаунты &gt;10к подписчиков зарегистрированы в РКН.</div>
+   <div>Размещения в нише детского питания (включая заменители грудного молока) проходят с учётом требований Food Safety и профильной юр-экспертизы.</div>
+   <div>Прогнозные метрики носят ориентировочный характер; точные условия уточняются после брифа с менеджером.</div>
+  </div>
+ </div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="Пример формата">
+ <div class="lightbox-inner" onclick="event.stopPropagation()">
+  <img id="lightboxImg" src="" alt="Пример формата НЭН">
+ </div>
+ <button class="lightbox-x" type="button" aria-label="Закрыть пример" onclick="closeLightbox()">✕</button>
+</div>
+
+<script>
+/* ---------- DATA (seed из ТЗ) ---------- */
+const NICHES=[
+ {id:'food',ic:'icons/niche-fmcg-nutrition.webp',nm:'Детское питание / FMCG'},
+ {id:'pharma',ic:'icons/niche-pharma-clinics.webp',nm:'Фарма, здоровье, клиники'},
+ {id:'edu',ic:'icons/niche-education.webp',nm:'Образование / EdTech'},
+ {id:'toys',ic:'icons/niche-kids-products.webp',nm:'Детские товары и игрушки'},
+ {id:'finance',ic:'icons/niche-finance.webp',nm:'Финансы / Банки'},
+ {id:'realty',ic:'icons/niche-real-estate.webp',nm:'Недвижимость'},
+ {id:'retail',ic:'icons/niche-retail.webp',nm:'Маркетплейсы / Ритейл'},
+ {id:'books',ic:'icons/niche-books.webp',nm:'Книги / Издательства'},
+ {id:'leisure',ic:'icons/niche-entertainment.webp',nm:'Развлечения и досуг'},
+ {id:'beauty',ic:'icons/niche-beauty.webp',nm:'Бьюти'},
+ {id:'tech',ic:'icons/niche-services-tech.webp',nm:'Сервисы / Tech'},
+ {id:'other',ic:'icons/niche-other.webp',nm:'Другое'},
+];
+const GOALS=[
+ {id:'reach',ic:'icons/goal-reach.webp',nm:'Охват и узнаваемость',desc:'Чтобы о бренде узнало как можно больше родителей',fmts:['promo','special','native_hi','native']},
+ {id:'traffic',ic:'icons/goal-clicks-sales.webp',nm:'Переходы и продажи',desc:'Трафик на сайт/карточку, клики, заявки',fmts:['native','note_plus','note','quiz']},
+ {id:'image',ic:'icons/goal-image.webp',nm:'Имидж и знание бренда',desc:'Глубокая интеграция, репутация, доверие',fmts:['promo','special','native_hi']},
+ {id:'leads',ic:'icons/goal-leads.webp',nm:'Лиды и экспертный контакт',desc:'Заявки, экспертность, услуги и клиники',fmts:['native','expert','special']},
+];
+const EXTRAS=[
+ {id:'season',ic:'icons/details-season.webp',nm:'Привязка к сезону / инфоповоду',desc:'Например, сезон аллергии, 1 сентября, НГ'},
+ {id:'social',ic:'icons/details-social-media.webp',nm:'Акцент на соцсети',desc:'VK и Telegram — сейчас ключевые площадки'},
+ {id:'perf',ic:'icons/details-performance-guarantees.webp',nm:'Нужны перформанс-гарантии',desc:'Оплата по кликам и переходам (CTR/CPC), обсудим с менеджером'},
+];
+const FORMATS={
+ note:{nm:'Новость / Заметка',price:85000,reads:2000,ctr:[9,11],time:'3–5 дней',desc:'Быстро и недорого заявить о событии, запуске или акции. Высокий CTR и низкий порог входа.',ex:'examples/note.webp',d:['до 2 000 знаков, 1 фото','до 2 ссылок','высокий CTR ~10%']},
+ note_plus:{nm:'Расширенная заметка',price:125000,reads:5000,ctr:[6,8],time:'5–7 дней',desc:'Инфоповод с раскрытием продукта: больше текста, фото и ссылок, чем у обычной новости.',ex:'examples/note_plus.webp',d:['до 4 000 знаков, 1+3 фото','до 3 ссылок','CTR 6–8%']},
+ native:{nm:'Нативная статья',price:215000,reads:10000,ctr:[2,3],time:'1.5–2 недели',desc:'Редакционный материал, который встраивает бренд в полезный контент и формирует доверие к продукту. Работает вдолгую.',ex:'examples/native.webp',d:['до 6 000 знаков, до 7 фото','продуктовый блок + 2 ссылки','знание бренда и доверие']},
+ native_hi:{nm:'Нативная статья (повышенный KPI)',price:315000,reads:15000,ctr:[2,3],time:'1.5–2 недели',desc:'Нативная статья с усиленным продвижением и увеличенным охватом для большего знания бренда.',ex:'examples/native_hi.webp',d:['как нативная статья','расширенное продвижение','больше охват']},
+ quiz:{nm:'Тест / Quiz',price:390000,reads:12000,ctr:[1,2],time:'2 недели',desc:'Интерактивный тест с игровой механикой: вовлекает аудиторию и создаёт эмоциональную связь с брендом.',ex:'examples/quiz.webp',d:['до 10 вопросов','интеграция + ссылка в результатах','игровое вовлечение']},
+ promo:{nm:'Промостатья',price:430000,reads:20000,ctr:[4,4],time:'2–3 недели',desc:'Максимум бренда в редакционной среде: фирменный стиль, брендированные блоки и глубокая интеграция продукта.',ex:'examples/promo.webp',d:['до 10 000 знаков, до 10 фото','фирстиль и брендирование','имидж + охват']},
+ expert:{nm:'Вопрос эксперту',price:215000,reads:10000,ctr:[3,4],time:'2–3 недели',desc:'Собираем реальные вопросы родителей и публикуем ответы вашего эксперта. Тёплый доверительный контакт, особенно для клиник и услуг.',ex:'examples/native.webp',d:['сбор вопросов аудитории','ответы эксперта → карточки','+ нативная статья']},
+ special:{nm:'Спецпроект',price:1000000,reads:50000,ctr:null,time:'3–6 недель',desc:'Отдельный брендированный лендинг с уникальной механикой и сценарием: максимум вовлечения, времени контакта и PR-эффекта.',ex:'examples/special.webp',d:['механика под идею: тест / квест / курс','лендинг + продвижение в соцсетях','максимальный охват и вовлечение']},
+};
+const TIERS=[
+ {id:'T0',nm:'Входной',min:0,max:84999,rng:'до 85 тыс ₽',
+  d:'Ниже минимального формата. Покажем самую доступную заметку и поможем добрать бюджет до заметного результата.',
+  f:'—',r:'—',who:'пока только присматриваетесь'},
+ {id:'T1',nm:'Лёгкий старт',min:85000,max:214999,rng:'85–215 тыс ₽',
+  d:'Быстрый анонс инфоповода без сложного креатива: запуск продукта, премьера, событие, достижение бренда — когда нужно дёшево и быстро.',
+  f:'Новость / Заметка (от 85к), Расширенная заметка (от 125к)',
+  r:'2–10 тыс. прочтений, высокий CTR 6–10%',who:'небольшие проекты и точечные инфоповоды'},
+ {id:'T2',nm:'Стандарт',min:215000,max:429999,rng:'215–430 тыс ₽',
+  d:'Полноценный редакционный контент: нативная статья, подборка или тест. Знание бренда и нативное доверие через прогрев темой.',
+  f:'Нативная статья (от 215к), повышенный KPI (от 315к), Тест (от 390к)',
+  r:'10–15 тыс. прочтений, знание бренда, переходы (CTR 2–3%)',who:'знание бренда, доверие, трафик'},
+ {id:'T3',nm:'Усиленный',min:430000,max:999999,rng:'430 тыс – 1 млн ₽',
+  d:'Имиджевый формат с фирменным брендингом (промостатья) или мультиформат-бандл «статья + соцсети». Много интеграции бренда, больше охвата.',
+  f:'Промостатья (от 430к) или бандл «статья + анонс в соцсетях»',
+  r:'от 20 тыс. прочтений, имидж + охват (CTR ~4%)',who:'имидж и заметная интеграция бренда'},
+ {id:'T4',nm:'Спецпроект',min:1000000,max:1499999,rng:'1–1,5 млн ₽',
+  d:'Спецпроект с простой механикой: стандартный формат + активность в соцсетях. Идея и продюсирование под вашу задачу.',
+  f:'Спецпроект (стандартный формат + соцсети)',
+  r:'охваты ↑, 2–3 варианта механики на выбор',who:'первый спецпроект, средний бюджет'},
+ {id:'T5',nm:'Спецпроект +',min:1500000,max:2499999,rng:'1,5–2,5 млн ₽',
+  d:'Спецпроект с отдельным лендингом на сайте и механикой — тест, квест или мини-курс. Полное продюсирование под идею.',
+  f:'Спецпроект (лендинг + механика + продвижение в соцсетях)',
+  r:'45–65 тыс. прочтений, охват анонса ~2–2,4 млн',who:'вовлечение + охват + имидж'},
+ {id:'T6',nm:'Флагман',min:2500000,max:99000000,rng:'2,5–3,5 млн ₽',
+  d:'Флагманский спецпроект: большой квест, курс или тест с максимальным продвижением. Уровень кейсов «Растишка», Chicco, Яндекс Карты.',
+  f:'Флагманский спецпроект «под ключ»',
+  r:'65–85 тыс. прочтений, охват анонса 2,4–2,6 млн',who:'максимальный эффект, имиджевые кампании'},
+];
+const CASES=[
+ {n:'food',pub:'НЭН',f:'Спецпроект',t:'«Растишка»: тест об отношениях с едой',reads:'55–65 тыс',anons:'2–2,5 млн',kpi:null,extra:'3,5 мин на странице',band:'от 2,4 млн ₽'},
+ {n:'food',pub:'НЭН',f:'Спецпроект',t:'HIPP: первый прикорм — истории родителей',reads:'45–50 тыс',anons:'1,8–2 млн',kpi:null,extra:'3,1 мин',band:'от 2 млн ₽'},
+ {n:'food',pub:'НЭН',f:'Спецпроект',t:'Смесь от аллергии: как отвечать советчикам',reads:'60–65 тыс',anons:'2–2,4 млн',kpi:null,extra:'3 мин',band:'от 2,5 млн ₽'},
+ {n:'food',pub:'НЭН',f:'Промостатья',t:'Kinder Natoons',reads:'18 816',kpi:125,band:'—'},
+ {n:'toys',pub:'НЭН',f:'Спецпроект',t:'Chicco: «Уроки сна» — курс с экспертом',reads:'55–60 тыс',anons:'2–2,2 млн',kpi:null,extra:'3,5 мин',band:'от 3 млн ₽'},
+ {n:'toys',pub:'НЭН',f:'Гид',t:'Мосигра: 15 головоломок',reads:'2 658',kpi:133,band:'—'},
+ {n:'toys',pub:'НЭН',f:'Заметка',t:'Adidas × Lego',reads:'2 611',kpi:131,band:'—'},
+ {n:'tech',pub:'НЭН',f:'Спецпроект',t:'Яндекс Карты: «Миссия — каникулы» (квест)',reads:'60–70 тыс',anons:'2,4–2,6 млн',kpi:null,extra:'игровой квест',band:'от 3,4 млн ₽'},
+ {n:'tech',pub:'НЭН',f:'Промостатья',t:'Яндекс Учебник: дети и деньги',reads:'20 тыс',anons:'200 тыс',kpi:null,band:'от 460 тыс ₽'},
+ {n:'retail',pub:'НЭН',f:'Промостатья',t:'Яндекс Маркет: советы будущих мам',reads:'20 тыс',anons:'200 тыс',kpi:null,extra:'инфлюэнсеры',band:'от 460 тыс ₽'},
+ {n:'beauty',pub:'НЭН',f:'Нативная статья',t:'«Золотое яблоко»: бьюти-лайфхаки мам',reads:'15 тыс',anons:'150 тыс',kpi:null,band:'от 285 тыс ₽'},
+ {n:'edu',pub:'НЭН',f:'Промостатья',t:'Сбер: финансовая грамотность детей',reads:'57 640',kpi:165,band:'—'},
+ {n:'edu',pub:'НЭН',f:'Нативная статья',t:'London Gates: поступление в вуз',reads:'2 915',kpi:146,band:'—'},
+ {n:'pharma',pub:'НЭН',f:'Нативная статья',t:'Либресс: в кабинете у гинеколога',reads:'12 377',kpi:124,extra:'0,52 ₽ за клик',band:'—'},
+ {n:'pharma',pub:'НЭН',f:'Гид',t:'СМ-Клиника: гид для родителей',reads:'9 902',kpi:124,band:'—'},
+ {n:'finance',pub:'НЭН',f:'Заметка',t:'Сбербанк',reads:'3 936',kpi:157,band:'—'},
+ {n:'finance',pub:'НЭН',f:'Промостатья',t:'Сбер ДМС',reads:'20 999',kpi:105,band:'—'},
+ {n:'books',pub:'НЭН',f:'Гид',t:'Bondibon',reads:'13 378',kpi:167,band:'—'},
+ {n:'leisure',pub:'НЭН',f:'Блок в обзор',t:'Москоу Кантри Клаб',reads:'2 492',kpi:166,band:'—'},
+ {n:'realty',pub:'НЭН',f:'Гид',t:'Маркус',reads:'2 229',kpi:111,band:'—'},
+ {n:'other',pub:'НЭН',f:'Нативная статья',t:'МТС',reads:'17 668',kpi:177,band:'—'},
+];
+
+/* ---------- STATE ---------- */
+let cur=0, state={niche:null,goal:null,budget:300000,extras:[]};
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const fmtRub=n=>n>=1000000?(n/1000000).toLocaleString('ru-RU',{maximumFractionDigits:1})+' млн ₽':Math.round(n/1000)+' тыс ₽';
+const sp=n=>n.toLocaleString('ru-RU');
+
+/* render option grids */
+function renderNiches(){
+ $('#niches').innerHTML=NICHES.map(n=>{
+  return `<button class="opt" data-niche="${n.id}"><span class="ck">✓</span><div class="emo"><img src="${n.ic}" alt="" loading="lazy" decoding="async"></div><div class="nm">${n.nm}</div></button>`;
+ }).join('');
+}
+function renderGoals(){
+ $('#goals').innerHTML=GOALS.map(g=>`<button class="opt goal" data-goal="${g.id}"><span class="ck">✓</span><div class="emo"><img src="${g.ic}" alt="" loading="lazy" decoding="async"></div><div class="nm">${g.nm}</div><div class="desc">${g.desc}</div></button>`).join('');
+}
+function renderExtras(){
+ $('#extras').innerHTML=EXTRAS.map(x=>`<button class="opt goal" data-extra="${x.id}"><span class="ck">✓</span><div class="emo"><img src="${x.ic}" alt="" loading="lazy" decoding="async"></div><div class="nm">${x.nm}</div><div class="desc">${x.desc}</div></button>`).join('');
+}
+function renderTiers(){
+ $('#tiers').innerHTML=TIERS.filter(t=>t.id!=='T0').map(t=>`<button class="tier" data-tier="${t.id}">${t.nm}</button>`).join('');
+}
+renderNiches();renderGoals();renderExtras();renderTiers();
+const BRANDS=[
+ {name:'Яндекс',logo:'logos/yandex.svg',fit:'wide'},
+ {name:'Сбер',logo:'logos/sber.svg',fit:'wide'},
+ {name:'МТС',logo:'logos/mts.svg',fit:'mark'},
+ {name:'Тинькофф',logo:'logos/tbank.svg',fit:'mark'},
+ {name:'Авито',logo:'logos/avito.svg',fit:'wide'},
+ {name:'Kinder',logo:'logos/kinder.svg',fit:'tall'},
+ {name:'Nutella',logo:'logos/nutella.png',fit:'wide'},
+ {name:'Danone',logo:'logos/danone.png',fit:'wide'},
+ {name:'Nutrilon',logo:'logos/nutrilon.png',fit:'wide'},
+ {name:'HIPP',logo:'logos/hipp.svg',fit:'wide'},
+ {name:'Chicco',logo:'logos/chicco.svg',fit:'tall'},
+ {name:'Pampers',logo:'logos/pampers.svg',fit:'tall'},
+ {name:'Philips',logo:'logos/philips.svg',fit:'wide'},
+ {name:'Libresse',logo:'logos/libresse.svg',fit:'mark'},
+ {name:'Panasonic',logo:'logos/panasonic.png',fit:'wide'},
+ {name:'LEGO',logo:'logos/lego.svg',fit:'mark'},
+ {name:'Hyundai',logo:'logos/hyundai.svg',fit:'mark'},
+ {name:'АСТ',logo:'logos/ast.png',fit:'mark'},
+ {name:'Bondibon',logo:'logos/bondibon.svg',fit:'wide'},
+ {name:'Тетрика',logo:'logos/tetrika.svg',fit:'mark'},
+ {name:'Skysmart',logo:'logos/skysmart.svg',fit:'wide'},
+ {name:'Maximum Education',logo:'logos/maximum.webp',fit:'wide'},
+ {name:'Золотое яблоко',logo:'logos/goldapple.png',fit:'wide'},
+ {name:'СМ-Клиника',logo:'logos/smclinic.svg',fit:'wide'}
+];
+$('#brandTrack').innerHTML=[...BRANDS,...BRANDS].map(b=>`<span class="brand brand--${b.fit}" title="${b.name}"><img src="${b.logo}" alt="${b.name}" decoding="async" onerror="this.closest('.brand').classList.add('brand--missing')"><span class="brand-fallback">${b.name}</span></span>`).join('');
+$('#socTags').innerHTML=[['Instagram','до 160к'],['Яндекс Дзен','до 30к'],['Одноклассники','~5к'],['ВКонтакте','~4к'],['Telegram','~3к']].map(([n,v],i)=>`<span class="soc-tag" style="animation-delay:${(i*0.08).toFixed(2)}s"><b>${n}</b> · ${v}</span>`).join('');
+$('#geoBars').innerHTML=[['Москва и МО',30],['Петербург и ЛО',10],['Свердловская обл.',3.6],['Нижегородская обл.',2.8],['Краснодарский край',2.8],['Новосибирская обл.',2.1]].map(([n,p])=>{const w=(p/30*100).toFixed(1);return `<div class="gbar"><span class="lbl">${n}</span><span class="pct">${String(p).replace('.',',')}%</span><svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none"><rect class="bg" width="100" height="6" rx="3"></rect><rect class="fg" width="${w}" height="6" rx="3"></rect></svg></div>`;}).join('');
+const ENGAGE=[['НЭН',4.26,1],['Мел',0.24,0],['РБК',0.17,0],['Cosmopolitan',0.15,0],['Лайфхакер',0.12,0]];
+const eMax=4.26;
+$('#engBars').innerHTML=ENGAGE.map(([n,v,nen])=>{const w=(v/eMax*100).toFixed(1);return `<div class="ebar${nen?' nen':''}"><span class="en">${n}</span><span class="etrack"><span class="efill" style="width:${w}%"></span></span><span class="ev">${String(v).replace('.',',')}%</span></div>`;}).join('');
+$('#audBars').innerHTML=[['25–34 года',48.3],['35–44 года',23.5],['45–54 года',8.3],['18–24 года',7.7]].map(([n,p])=>{const w=(p/48.3*100).toFixed(0);return `<div class="abar"><span class="albl">${n}</span><span class="apct">${String(p).replace('.',',')}%</span><span class="atrack"><span class="afill" style="width:${w}%"></span></span></div>`;}).join('');
+
+/* niche select */
+$('#niches').onclick=e=>{const b=e.target.closest('[data-niche]');if(!b)return;
+ $$('#niches .opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');state.niche=b.dataset.niche;setTimeout(()=>go(1),260);};
+$('#goals').onclick=e=>{const b=e.target.closest('[data-goal]');if(!b)return;
+ $$('#goals .opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');state.goal=b.dataset.goal;setTimeout(()=>go(2),260);};
+$('#extras').onclick=e=>{const b=e.target.closest('[data-extra]');if(!b)return;
+ b.classList.toggle('sel');const id=b.dataset.extra;state.extras=state.extras.includes(id)?state.extras.filter(x=>x!==id):[...state.extras,id];saveState();};
+
+/* budget */
+const br=$('#brange');
+function syncBudget(){
+ const k=+br.value; state.budget=k*1000;
+ $('#bval').textContent=k>=1000?(k/1000).toLocaleString('ru-RU',{maximumFractionDigits:1}):sp(k);
+ $('.budget-val .cur').textContent=k>=1000?'млн ₽':'тыс ₽';
+ const t=tierOf(state.budget); $('#tname').textContent=t.id==='T0'?'Ниже минимального формата — покажем самый доступный вариант':`Тир: ${t.nm}`;
+ br.style.setProperty('--p',((k-50)/(3500-50)*100)+'%');
+ $$('.tier').forEach(el=>el.classList.toggle('on',el.dataset.tier===t.id));
+ const td=$('#tierDesc');
+ if(td){
+  const rows = t.f!=='—'
+   ? `<div class="td-row"><b>Форматы:</b> ${t.f}</div><div class="td-row"><b>Когда брать:</b> ${t.who}</div>`
+   : `<div class="td-row"><b>Когда брать:</b> ${t.who}</div>`;
+  td.innerHTML=`<div class="td-nm">${t.nm} <span>${t.rng}</span></div><div class="td-desc">${t.d}</div>${rows}`;
+  if(td._t!==t.id){td.classList.remove('flash');void td.offsetWidth;td.classList.add('flash');td._t=t.id;}
+ }
+}
+br.oninput=()=>{syncBudget();saveState();};
+$('#tiers').onclick=e=>{const b=e.target.closest('[data-tier]');if(!b)return;
+ const t=TIERS.find(x=>x.id===b.dataset.tier);br.value=Math.min(3500,Math.round((t.min+ (t.max>3000000?2800000:Math.min(t.max,t.min*1.4)))/2/1000));syncBudget();saveState();};
+syncBudget();
+function tierOf(b){return TIERS.find(t=>b>=t.min&&b<=t.max)||TIERS[0];}
+
+/* nav */
+function go(i){
+ cur=Math.max(0,Math.min(3,i));
+ $$('.step').forEach(s=>s.classList.toggle('show',+s.dataset.s===cur));
+ $$('.crumb').forEach(c=>{const n=+c.dataset.c;c.classList.toggle('active',n===cur);c.classList.toggle('done',n<cur);});
+ $('#back').style.visibility=cur===0?'hidden':'visible';
+ $('#next').textContent=cur===3?'Показать предложение ✦':'Далее →';
+ $('.panel').scrollIntoView({behavior:'smooth',block:'start'});
+ saveState();
+}
+$('#next').onclick=()=>{
+ if(cur===0&&!state.niche)return shake('#niches');
+ if(cur===1&&!state.goal)return shake('#goals');
+ if(cur===3)return showResult();
+ go(cur+1);
+};
+$('#back').onclick=()=>go(cur-1);
+$$('.crumb').forEach(c=>{const act=()=>{const n=+c.dataset.c;if(n<=cur||(state.niche&&state.goal))go(n);};c.onclick=act;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}};});
+function shake(sel){const el=$(sel);el.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300});}
+
+/* ---------- ENGINE ---------- */
+function buildOffer(){
+ const t=tierOf(state.budget), goal=GOALS.find(g=>g.id===state.goal);
+ let pkgFmt, name, includes=[], variants='', ribbon=false, reads, ctr, special=false;
+ if(t.id==='T0'){
+  pkgFmt='note';name='Заметка (минимальный формат)';ribbon=false;
+  includes=['Это минимальный доступный формат — от 85 000 ₽','Рекомендуем поднять бюджет до нативной статьи для заметного результата'];
+ } else if(t.id==='T1'){
+  pkgFmt = state.budget>=125000?'note_plus':'note';
+  variants='Альтернатива: 2 коротких заметки под разные инфоповоды.';
+ } else if(t.id==='T2'){
+  pkgFmt = (goal.fmts.includes('quiz')&&state.budget>=390000)?'quiz':(state.budget>=315000?'native_hi':'native');
+  if(state.goal==='leads') pkgFmt='native';
+  ribbon=true; variants='Варианты: нативная статья vs тест/quiz — покажем оба на брифе.';
+ } else if(t.id==='T3'){
+  pkgFmt = state.goal==='traffic'?'native_hi':'promo';
+  ribbon=true; includes=['Флагманский формат + усиленное продвижение','+ анонсирование в соцсетях (VK, Telegram)'];
+  variants='Либо мультиформат-бандл: нативная статья + серия публикаций в соцсетях.';
+ } else { // T4-T6 special
+  special=true; pkgFmt='special'; ribbon=true;
+  reads = t.id==='T4'?'30–45 тыс':t.id==='T5'?'45–65 тыс':'65–85 тыс';
+  const anons = t.id==='T4'?'1,8–2 млн':t.id==='T5'?'2–2,4 млн':'2,4–2,6 млн';
+  name = t.id==='T6'?'Флагманский спецпроект':'Спецпроект';
+  includes=[
+    t.id==='T4'?'Стандартный формат + механика в соцсетях':'Лендинг на сайте + механика (тест / квест / курс)',
+    'Продвижение: охват анонсирования '+anons,
+    'Идея и продюсирование под вашу задачу','2–3 варианта механики на выбор'];
+  variants='По спецпроектам всегда готовим 2–3 варианта идеи с механиками.';
+  state._anons=anons; state._reads=reads;
+ }
+ const F=FORMATS[pkgFmt];
+ if(!name) name=F.nm;
+ if(!includes.length) includes=F.d.slice();
+ includes.push('Срок: '+F.time);
+ return {tier:t,fmt:F,fmtId:pkgFmt,name,includes,variants,ribbon,special};
+}
+
+function expectedMetrics(o){
+ const out=[];
+ if(o.special){
+  out.push(['Уникальные прочтения',state._reads,'']);
+  out.push(['Охват анонсирования',state._anons,'показов']);
+  out.push(['Вовлечение','3–3,5','мин на странице']);
+  out.push(['Формат','Премиум','охват + имидж']);
+ } else {
+  const reads=o.fmt.reads, ctrMid=(o.fmt.ctr[0]+o.fmt.ctr[1])/2;
+  const clicks=Math.round(reads*ctrMid/100);
+  const cpc=Math.round(o.fmt.price/Math.max(clicks,1));
+  out.push(['Охват / прочтения','~'+sp(reads),'']);
+  out.push(['CTR (доля кликнувших)', o.fmt.ctr[0]===o.fmt.ctr[1]?'~'+o.fmt.ctr[0]+'%':o.fmt.ctr[0]+'–'+o.fmt.ctr[1]+'%','']);
+  out.push(['Переходы','~'+sp(clicks),'кликов']);
+  out.push(['CPC (цена клика)','~'+sp(cpc),'₽ за клик']);
+ }
+ return out;
+}
+
+function matchCases(){
+ let list=CASES.filter(c=>c.n===state.niche);
+ if(list.length<3){const ids=new Set(list);CASES.filter(c=>c.kpi&&c.kpi>=130&&!ids.has(c)).forEach(c=>{if(list.length<4)list.push(c)});}
+ if(list.length<3){CASES.forEach(c=>{if(list.length<3&&!list.includes(c))list.push(c)});}
+ return list.slice(0,4);
+}
+
+/* ---------- RENDER RESULT ---------- */
+function showResult(){
+ const o=buildOffer();
+ const niche=NICHES.find(n=>n.id===state.niche), goal=GOALS.find(g=>g.id===state.goal);
+ $('#pills').innerHTML=`<span class="pill">${niche.e} <b>${niche.nm}</b></span><span class="pill">${goal.e} ${goal.nm}</span><span class="pill">Бюджет <b>${fmtRub(state.budget)}</b></span>`;
+ $('#res-title').textContent = o.tier.id==='T0'?'Начнём с малого':'Вот что мы предлагаем';
+ $('#pkg-tier').textContent='Тир: '+o.tier.nm;
+ $('#pkg-name').textContent=o.name;
+ $('#pkg-desc').textContent=o.fmt.desc||'';
+ $('#pkg-price').textContent='от '+sp(o.fmt.price)+' ₽';
+ $('#ribbon').style.display=o.ribbon?'block':'none';
+ $('#pkg-incl').innerHTML=o.includes.map(i=>`<li>${i}</li>`).join('');
+ $('#pkg-variants').textContent=o.variants;
+ const pe=$('#pkgEx'); if(o.fmt.ex){$('#pkgExImg').src=o.fmt.ex;$('#pkgExImg').alt='Пример формата: '+o.name;pe.style.display='block';}else{pe.style.display='none';}
+
+ const met=expectedMetrics(o);
+ $('#met-list').innerHTML=met.map(m=>`<div class="met"><div class="k">${m[0]}</div><div class="v">${m[1]} <small>${m[2]}</small></div></div>`).join('');
+
+ $('#expert-note').style.display=(state.goal==='leads'||state.niche==='pharma')?'block':'none';
+
+ const cases=matchCases();
+ $('#cases-sub').textContent=`Реальные проекты ${niche.nm.toLowerCase()} и близких ниш — с метриками`;
+ $('#cases').innerHTML=cases.map(c=>{
+  const m1=c.reads?`<div class="m"><div class="mn">${c.reads}</div><div class="ml">прочтений</div></div>`:'';
+  const m2=c.anons?`<div class="m"><div class="mn">${c.anons}</div><div class="ml">охват анонса</div></div>`:'';
+  const m3=c.extra?`<div class="m"><div class="mn" style="font-size:15px">${c.extra}</div><div class="ml">&nbsp;</div></div>`:'';
+  const kpi=c.kpi?`<span class="kpi">KPI ${c.kpi}%</span>`:`<span class="kpi">спецпроект</span>`;
+  return `<div class="kase"><div class="top"><span class="badge">${c.pub} · ${c.f}</span>${kpi}</div>
+   <h4>${c.t}</h4>
+   <div class="mrow">${m1}${m2}${m3}</div>
+   <a class="lk" href="#">Смотреть проект →</a>
+   <div class="nda">Бюджет: ${c.band==='—'?'под NDA':c.band}</div></div>`;
+ }).join('');
+
+ $('#form-summary').textContent=`По вашему запросу (${niche.nm}, ${goal.nm.toLowerCase()}, ${fmtRub(state.budget)}) пришлём детальный медиаплан с точными цифрами.`;
+
+ $('#result').classList.add('show');
+ $('#result').scrollIntoView({behavior:'smooth'});
+ // animate counters + fly cases
+ setTimeout(()=>{ $$('.kase').forEach((k,i)=>setTimeout(()=>k.classList.add('fly'),i*110)); animateMetrics(); },200);
+}
+function animateMetrics(){
+ $$('#met-list .v').forEach(el=>{
+  const txt=el.firstChild.textContent;
+  if(!/^~?[\d\s]+$/.test(txt.trim()))return; // анимируем только чистые числа; диапазоны (65–85 тыс), проценты (2–3%) и текст не трогаем
+  const m=txt.match(/[\d\s]+/);
+  if(!m)return; const target=+m[0].replace(/\s/g,''); if(!target||target>200000)return;
+  const pre=txt.trim().startsWith('~')?'~':''; let st=0; const dur=900, t0=performance.now();
+  const tick=now=>{const p=Math.min(1,(now-t0)/dur);const v=Math.round(target*(1-Math.pow(1-p,3)));el.firstChild.textContent=pre+sp(v)+' ';if(p<1)requestAnimationFrame(tick);};
+  requestAnimationFrame(tick);
+ });
+}
+function submitLead(e){
+ e.preventDefault();
+ const f=e.target, err=f.querySelector('.ff-err');
+ const name=f.name.value.trim(), contact=f.contact.value.trim();
+ f.name.setAttribute('aria-invalid','false'); f.contact.setAttribute('aria-invalid','false');
+ if(name.length<2){err.textContent='Пожалуйста, укажите, как вас зовут.';f.name.setAttribute('aria-invalid','true');f.name.focus();return false;}
+ const okContact = contact.length>=5 && (/@/.test(contact) || /t\.me\//i.test(contact) || contact.replace(/\D/g,'').length>=5);
+ if(!okContact){err.textContent='Оставьте телеграм (@ник), e-mail или телефон, чтобы менеджер мог ответить.';f.contact.setAttribute('aria-invalid','true');f.contact.focus();return false;}
+ err.textContent='';
+ const btn=f.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Отправляем…';
+ console.log('LEAD →',{...state,form:Object.fromEntries(new FormData(f))});
+ try{localStorage.removeItem('nen_calc');}catch(_){}
+ setTimeout(()=>{f.querySelectorAll('input,button,.ff-err').forEach(x=>x.style.display='none');f.querySelector('.ok').style.display='block';},550);
+ return false;
+}
+function openLightbox(){const img=$('#pkgExImg');if(!img||!img.getAttribute('src'))return;const full=img.getAttribute('src').replace('.webp','_full.webp');$('#lightboxImg').src=full;const lb=$('#lightbox');lb.classList.add('open');lb.scrollTop=0;}
+function closeLightbox(){$('#lightbox').classList.remove('open');}
+$('#pkgEx').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLightbox();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+function resetCalc(){state={niche:null,goal:null,budget:300000,extras:[]};br.value=300;syncBudget();
+ try{localStorage.removeItem('nen_calc');}catch(_){}
+ $$('.opt').forEach(o=>o.classList.remove('sel'));$('#result').classList.remove('show');
+ $('#lead').querySelectorAll('input').forEach(x=>{x.style.display='block';x.value='';x.setAttribute('aria-invalid','false')});
+ const sb=$('#lead button[type=submit]');sb.style.display='block';sb.disabled=false;sb.textContent='Получить медиаплан →';
+ const fe=$('#ffErr');if(fe){fe.style.display='none';fe.textContent='';}
+ $('#ok').style.display='none';
+ go(0);$('#calc').scrollIntoView({behavior:'smooth'});}
+
+/* persist calculator progress (survives refresh) */
+function saveState(){try{localStorage.setItem('nen_calc',JSON.stringify({niche:state.niche,goal:state.goal,budget:state.budget,extras:state.extras,cur}));}catch(_){}}
+function restoreState(){try{const s=JSON.parse(localStorage.getItem('nen_calc')||'null');if(!s||(!s.niche&&!s.goal))return;
+ if(s.niche){state.niche=s.niche;const b=document.querySelector('[data-niche="'+s.niche+'"]');if(b)b.classList.add('sel');}
+ if(s.goal){state.goal=s.goal;const b=document.querySelector('[data-goal="'+s.goal+'"]');if(b)b.classList.add('sel');}
+ state.extras=Array.isArray(s.extras)?s.extras:[];state.extras.forEach(id=>{const b=document.querySelector('[data-extra="'+id+'"]');if(b)b.classList.add('sel');});
+ if(s.budget){br.value=Math.round(s.budget/1000);syncBudget();}
+ go(Math.min(s.cur||0,3));}catch(_){}}
+restoreState();
+
+/* reveal on load/scroll */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%6*70)+'ms';io.observe(el);});
+</script>
+</body>
+</html>
